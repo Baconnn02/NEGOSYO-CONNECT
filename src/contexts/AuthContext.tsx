@@ -32,6 +32,7 @@ interface AuthContextValue {
   settings: PublicSettings;
   loading: boolean;
   login: (email: string, password: string) => Promise<User>;
+  loginWithGoogleCode: (code: string) => Promise<User>;
   register: (payload: {
     name: string;
     email: string;
@@ -116,6 +117,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return data.user;
   };
 
+  const loginWithGoogleCode = useCallback(async (code: string): Promise<User> => {
+    const data = await authApi.exchangeGoogleCode(code);
+    localStorage.setItem(AUTH_TOKEN_KEY, data.token);
+    setUser(data.user);
+    if (data.settings) setSettings(data.settings);
+    return data.user;
+  }, []);
+
   const register = async (payload: {
     name: string;
     email: string;
@@ -148,6 +157,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         settings,
         loading,
         login,
+        loginWithGoogleCode,
         register,
         logout,
         refreshUser,

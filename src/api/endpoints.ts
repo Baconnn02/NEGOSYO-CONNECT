@@ -74,6 +74,15 @@ export const authApi = {
     const { data } = await apiClient.post<{ message: string }>('/auth/reset-password', payload);
     return data;
   },
+  exchangeGoogleCode: async (code: string) => {
+    const { data } = await apiClient.post<{
+      token: string;
+      user: User;
+      settings: PublicSettings;
+      message: string;
+    }>('/auth/google/exchange', { code });
+    return data;
+  },
 };
 
 export const profileApi = {

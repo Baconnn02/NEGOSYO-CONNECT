@@ -5,6 +5,7 @@ import { getErrorMessage } from '../../api/client';
 import { getHomePathForRole, useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { btnPrimary, inputClass } from '../../components/ui';
+import { GoogleSignInButton } from '../../components/GoogleSignInButton';
 
 export function LoginPage() {
   const { login, settings } = useAuth();
@@ -56,7 +57,20 @@ export function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <div className="mt-5">
+            <GoogleSignInButton intent="login" label="Continue with Google" />
+          </div>
+
+          <div className="relative my-5">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-slate-200" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-white px-2.5 text-slate-400">or sign in with email</span>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
                 Email Address

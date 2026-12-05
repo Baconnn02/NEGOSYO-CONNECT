@@ -11,6 +11,7 @@ import { LoginPage } from './pages/public/LoginPage';
 import { RegisterPage } from './pages/public/RegisterPage';
 import { ForgotPasswordPage } from './pages/public/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/public/ResetPasswordPage';
+import { GoogleCallbackPage } from './pages/public/GoogleCallbackPage';
 
 const NotificationsPage = lazy(() =>
   import('./pages/shared/NotificationsPage').then((m) => ({ default: m.NotificationsPage })),
@@ -109,6 +110,7 @@ export function App() {
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                 <Route path="/reset-password" element={<ResetPasswordPage />} />
+                <Route path="/auth/google/callback" element={<GoogleCallbackPage />} />
 
                 {/* Shared Authenticated Routes */}
                 <Route element={<ProtectedRoute />}>
